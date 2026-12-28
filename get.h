@@ -1,5 +1,5 @@
 #include "constants.h"
-#include <set>
+#include <unordered_set>
 #include <queue>
 #include <algorithm>
 
@@ -11,6 +11,6 @@ BC left(int i);
 BC right(int i);
 BC below(int i);
 BC above(int i);
-std::set<int> getSurrounded(int i);
+std::unordered_set<int> getSurrounded(int i);
 
 #endif

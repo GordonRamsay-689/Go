@@ -1,8 +1,6 @@
 #include "get.h"
 #include "check.h"
 
-#include <iostream> // DEBUG
-
 // takes an index and returns whatever is at that position. OOB if out of bounds.
 BC at(int i)
 {
@@ -43,10 +41,10 @@ BC below(int i)
 }
 
 // Returns all indexes in a cluster if the cluster is surrounded, else empty set.
-std::set<int> getSurrounded(int i)
+std::unordered_set<int> getSurrounded(int i)
 {
   BC self = at(i);
-  std::set<int> traversed;
+  std::unordered_set<int> traversed;
   std::queue<int> q;
   q.push(i);
 
