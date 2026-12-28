@@ -85,3 +85,11 @@ std::unordered_set<int> getSurrounded(int i)
 
   return traversed; // is surrounded
 }
+
+BC getOther(BC self)
+{
+  if (self != WHITE && self != BLACK)
+    throw std::logic_error("DEVELOPMENT ERROR: getOther received non-color BC.");
+
+  return self == WHITE ? BLACK : WHITE;
+}

@@ -1,13 +1,5 @@
 #include "test_getSurrounded.h"
 
-void resetBoard()
-{
-  for (int i = 0; i < BOARD_SIZE; i++)
-  {
-    BOARD[i] = EMPTY;
-  }
-}
-
 void test_getSurrounded_topLeft()
 {
   resetBoard();

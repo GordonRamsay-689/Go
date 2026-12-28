@@ -12,5 +12,6 @@ BC right(int i);
 BC below(int i);
 BC above(int i);
 std::unordered_set<int> getSurrounded(int i);
+BC getOther(BC self);
 
 #endif

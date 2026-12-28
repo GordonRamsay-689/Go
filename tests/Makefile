@@ -1,4 +1,4 @@
-files = ../get.o test_left.o test_right.o test_above.o test_below.o test_at.o test_getSurrounded.o
+files = ../get.o ../check.o test_left.o test_right.o test_above.o test_below.o test_at.o test_getSurrounded.o test_wouldSurround.o test_helpers.o
 test: $(files) 
 	g++ -g -O0 test.cpp $^ -o test
 
@@ -17,8 +17,17 @@ test_below.o: test_below.cpp ../get.o
 test_at.o: test_at.cpp ../get.o
 	g++ -g -O0 -c test_at.cpp -o test_at.o
 
-test_getSurrounded.o: test_getSurrounded.cpp ../get.o
+test_getSurrounded.o: test_getSurrounded.cpp ../get.o test_helpers.o
 	g++ -g -O0 -c test_getSurrounded.cpp -o test_getSurrounded.o
+
+test_wouldSurround.o: test_wouldSurround.cpp ../get.o ../check.o test_helpers.o
+	g++ -g -O0 -c test_wouldSurround.cpp -o test_wouldSurround.o
+
+test_helpers.o: test_helpers.cpp
+	g++ -g -O0 -c test_helpers.cpp -o test_helpers.o
+
+../check.o: ../check.cpp ../get.o
+	g++ -g -O0 -c ../check.cpp -o ../check.o
 
 ../get.o: ../get.cpp
 	g++ -g -O0 -c ../get.cpp -o ../get.o

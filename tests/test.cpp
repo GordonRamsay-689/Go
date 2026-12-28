@@ -9,6 +9,7 @@
 #include "test_above.h"
 #include "test_below.h"
 #include "test_getSurrounded.h"
+#include "test_wouldSurround.h"
 
 int main(int argc, char *argv[])
 {
@@ -32,5 +33,6 @@ int main(int argc, char *argv[])
   test_above();
   test_below();
   test_getSurrounded();
+  test_wouldSurround();
   std::cout << "END TESTING" << std::endl;
 }
