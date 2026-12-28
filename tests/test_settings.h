@@ -1,0 +1,13 @@
+#ifndef TEST_SETTINGS_H
+#define TEST_SETTINGS_H
+
+enum DETAIL_LEVEL
+{
+  NO_DETAIL,
+  SOME_DETAIL,
+  FULL_DETAIL
+};
+
+inline int DETAIL;
+
+#endif

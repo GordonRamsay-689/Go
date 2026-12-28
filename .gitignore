@@ -1,0 +1,7 @@
+.vscode/
+todo.md
+*.out
+*.o
+*.gch
+tests/test
+go
