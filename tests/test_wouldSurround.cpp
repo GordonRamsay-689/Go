@@ -129,7 +129,10 @@ void test_wouldSurround_arbitrarySingle()
   {
     for (int j = 1; j < ROW_SIZE - 1; j++)
     {
+
       int current = i * ROW_SIZE + j;
+      if (DETAIL >= FULL_DETAIL)
+        std::cout << current << std::endl;
 
       resetBoard();
 

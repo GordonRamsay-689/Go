@@ -188,6 +188,8 @@ void test_getSurrounded_arbitrarySingle()
     for (int j = 1; j < ROW_SIZE - 1; j++)
     {
       int current = i * ROW_SIZE + j;
+      if (DETAIL >= FULL_DETAIL)
+        std::cout << current << std::endl;
 
       // not surrounded if all around is EMPTY
       BOARD[current] = WHITE;
