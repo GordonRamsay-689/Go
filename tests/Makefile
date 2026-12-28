@@ -1,30 +1,27 @@
-files = ../get.o test_left.o test_right.o test_above.o test_below.o test_at.o
+files = ../get.o test_left.o test_right.o test_above.o test_below.o test_at.o test_getSurrounded.o
 test: $(files) 
-	g++ test.cpp $^ -o test
+	g++ -g -O0 test.cpp $^ -o test
 
-test_left.o: ../get.o test_settings.o
-	g++ -c test_left.cpp -o test_left.o
+test_left.o: test_left.cpp ../get.o
+	g++ -g -O0 -c test_left.cpp -o test_left.o
 
-test_right.o: ../get.o test_settings.o
-	g++ -c test_right.cpp -o test_right.o
+test_right.o: test_right.cpp ../get.o
+	g++ -g -O0 -c test_right.cpp -o test_right.o
 
-test_above.o: ../get.o test_settings.o
-	g++ -c test_above.cpp -o test_above.o
+test_above.o: test_above.cpp ../get.o
+	g++ -g -O0 -c test_above.cpp -o test_above.o
 
-test_below.o: ../get.o test_settings.o
-	g++ -c test_below.cpp -o test_below.o
+test_below.o: test_below.cpp ../get.o
+	g++ -g -O0 -c test_below.cpp -o test_below.o
 
-test_at.o: ../get.o test_settings.o
-	g++ -c test_at.cpp -o test_at.o
+test_at.o: test_at.cpp ../get.o
+	g++ -g -O0 -c test_at.cpp -o test_at.o
 
-../get.o: ../constants.o
-	g++ -c ../get.cpp -o ../get.o
+test_getSurrounded.o: test_getSurrounded.cpp ../get.o
+	g++ -g -O0 -c test_getSurrounded.cpp -o test_getSurrounded.o
 
-../constants.o: 
-	g++ -c ../constants.h -o ../constants.o
-
-test_settings.o: 
-	g++ -c test_settings.h -o test_settings.o
+../get.o: ../get.cpp
+	g++ -g -O0 -c ../get.cpp -o ../get.o
 
 clean: 
 	rm -f *.o ../*.o test
