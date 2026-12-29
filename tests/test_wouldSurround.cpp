@@ -125,6 +125,8 @@ void test_wouldSurround_bottomRight()
 void test_wouldSurround_arbitrarySingle()
 {
 
+  resetBoard();
+
   for (int i = 1; i < ROW_SIZE - 1; i++)
   {
     for (int j = 1; j < ROW_SIZE - 1; j++)
@@ -133,8 +135,6 @@ void test_wouldSurround_arbitrarySingle()
       int current = i * ROW_SIZE + j;
       if (DETAIL >= FULL_DETAIL)
         std::cout << current << std::endl;
-
-      resetBoard();
 
       BOARD[current] = WHITE;
 

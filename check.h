@@ -8,5 +8,6 @@
 
 // bool isSafe(BC self, BC other);
 bool wouldSurround(int i, BC self);
+bool wouldBecomeSurrounded(int i, BC self);
 
 #endif

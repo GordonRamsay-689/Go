@@ -30,3 +30,17 @@ bool wouldSurround(int i, BC self)
 
   return would_surround;
 }
+
+bool wouldBecomeSurrounded(int i, BC self)
+{
+  if (at(i) != EMPTY)
+    throw std::logic_error("DEVELOPMENT ERROR: wouldBecomeSurrounded received invalid index");
+
+  BOARD[i] = self; // temporarily set value
+
+  bool would_become_surrounded = !getSurrounded(i).empty();
+
+  BOARD[i] = EMPTY; // return to original board state
+
+  return would_become_surrounded;
+}
