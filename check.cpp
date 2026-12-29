@@ -44,3 +44,11 @@ bool wouldBecomeSurrounded(int i, BC self)
 
   return would_become_surrounded;
 }
+
+bool isReserved(int i, BC self)
+{
+  if (RESERVED == nullptr || RESERVED->second != self || RESERVED->first != i)
+    return false;
+
+  return true;
+}
