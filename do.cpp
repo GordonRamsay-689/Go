@@ -62,7 +62,12 @@ void capture(std::unordered_set<int> surrounded)
     BOARD[i] = EMPTY;
 
   BC self = getOther(other);
-  // TODO add surrounded.size() to self.captured
+
+  // add n captured to score
+  if (self == WHITE)
+    WHITE_CAPTURED += surrounded.size();
+  else
+    BLACK_CAPTURED += surrounded.size();
 
   // special rule: if only one tile is captured, other cannot take it back
   // the very next round.
