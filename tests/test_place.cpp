@@ -123,10 +123,37 @@ void test_capture()
     std::cout << "test_capture : all tests passed" << std::endl;
 }
 
+void test_place_clearsReserved()
+{
+  resetState();
+  // DOES NOT CLEAR RESERVED IF NOT SELF
+  RESERVED = new std::pair<int, BC>(0, WHITE);
+  place(0, BLACK);
+  assert(RESERVED->first == 0);
+  assert(RESERVED->second == WHITE);
+
+  // SELF PLACE CLEARS
+  place(1, WHITE);
+  assert(RESERVED == nullptr);
+  resetState();
+}
+
+void test_place_places()
+{
+  resetState();
+  assert(BOARD[1] == EMPTY);
+  place(1, WHITE);
+  assert(BOARD[1] == WHITE);
+  resetState();
+}
+
 void test_place()
 {
   if (DETAIL >= SOME_DETAIL)
     std::cout << "test_place" << std::endl;
+
+  test_place_clearsReserved();
+  test_place_places();
 
   if (DETAIL >= SOME_DETAIL)
     std::cout << "test_place : all tests passed" << std::endl;
