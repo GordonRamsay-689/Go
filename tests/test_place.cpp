@@ -5,6 +5,8 @@ void resetState()
   resetBoard();
   WHITE_CAPTURED = 0;
   BLACK_CAPTURED = 0;
+  delete RESERVED;
+  RESERVED = nullptr;
 }
 
 void test_capture_updatesScore()
@@ -159,10 +161,173 @@ void test_place()
     std::cout << "test_place : all tests passed" << std::endl;
 }
 
+void test_tryPlace_outOfBounds()
+{
+  resetBoard();
+  assert(!tryPlace(-1, WHITE));
+  assert(!tryPlace(BOARD_SIZE, WHITE));
+  BOARD[0] = OOB;
+  assert(!tryPlace(0, WHITE));
+  resetBoard();
+}
+
+void test_tryPlace_occupied()
+{
+  resetBoard();
+  BOARD[0] = WHITE;
+  assert(!tryPlace(0, WHITE));
+  BOARD[0] = BLACK;
+  assert(!tryPlace(0, WHITE));
+  resetBoard();
+}
+
+void test_tryPlace_cannotSuicide()
+{
+  resetBoard();
+  BOARD[1] = BLACK;
+  BOARD[ROW_SIZE] = BLACK;
+  assert(!tryPlace(0, WHITE));
+
+  BOARD[5] = BLACK;
+  BOARD[6] = BLACK;
+  BOARD[7] = BLACK;
+  BOARD[ROW_SIZE + 5] = BLACK;
+  BOARD[ROW_SIZE + 7] = BLACK;
+  BOARD[ROW_SIZE * 2 + 5] = BLACK;
+  BOARD[ROW_SIZE * 2 + 6] = BLACK;
+  BOARD[ROW_SIZE * 2 + 7] = BLACK;
+
+  assert(!tryPlace(ROW_SIZE + 6, WHITE));
+  resetBoard();
+}
+
+void test_tryPlace_prioritizeCaptureOverSuicide()
+{
+  resetState();
+  BOARD[1] = BLACK;
+  BOARD[2] = WHITE;
+  BOARD[ROW_SIZE] = BLACK;
+  BOARD[ROW_SIZE + 1] = WHITE;
+  BOARD[ROW_SIZE * 2] = WHITE;
+  assert(tryPlace(0, WHITE));
+  assert(at(1) == EMPTY);
+  assert(at(ROW_SIZE) == EMPTY);
+  assert(WHITE_CAPTURED == 2);
+
+  resetState();
+  BOARD[5] = BLACK;
+  BOARD[6] = BLACK;
+  BOARD[7] = BLACK;
+  BOARD[ROW_SIZE + 5] = BLACK;
+  BOARD[ROW_SIZE + 7] = BLACK;
+  BOARD[ROW_SIZE * 2 + 5] = BLACK;
+  BOARD[ROW_SIZE * 2 + 6] = BLACK;
+  BOARD[ROW_SIZE * 2 + 7] = BLACK;
+
+  BOARD[4] = WHITE;
+  BOARD[8] = WHITE;
+  BOARD[ROW_SIZE + 4] = WHITE;
+  BOARD[ROW_SIZE + 8] = WHITE;
+  BOARD[ROW_SIZE * 2 + 4] = WHITE;
+  BOARD[ROW_SIZE * 2 + 8] = WHITE;
+  BOARD[ROW_SIZE * 3 + 5] = WHITE;
+  BOARD[ROW_SIZE * 3 + 6] = WHITE;
+  BOARD[ROW_SIZE * 3 + 7] = WHITE;
+
+  assert(tryPlace(ROW_SIZE + 6, WHITE));
+
+  assert(at(5) == EMPTY);
+  assert(at(6) == EMPTY);
+  assert(at(7) == EMPTY);
+  assert(at(ROW_SIZE + 5) == EMPTY);
+  assert(at(ROW_SIZE + 7) == EMPTY);
+  assert(at(ROW_SIZE * 2 + 5) == EMPTY);
+  assert(at(ROW_SIZE * 2 + 6) == EMPTY);
+  assert(at(ROW_SIZE * 2 + 7) == EMPTY);
+  assert(WHITE_CAPTURED == 8);
+
+  assert(at(4) == WHITE);
+  assert(at(8) == WHITE);
+  assert(at(ROW_SIZE + 4) == WHITE);
+  assert(at(ROW_SIZE + 8) == WHITE);
+  assert(at(ROW_SIZE * 2 + 4) == WHITE);
+  assert(at(ROW_SIZE * 2 + 8) == WHITE);
+  assert(at(ROW_SIZE * 3 + 5) == WHITE);
+  assert(at(ROW_SIZE * 3 + 6) == WHITE);
+  assert(at(ROW_SIZE * 3 + 7) == WHITE);
+
+  resetState();
+}
+
+void test_tryPlace_cannotRepeatBoardState()
+{
+  resetState();
+  BOARD[5] = BLACK;
+  BOARD[ROW_SIZE + 4] = BLACK;
+  BOARD[ROW_SIZE + 6] = BLACK;
+  BOARD[ROW_SIZE * 2 + 5] = BLACK;
+
+  BOARD[6] = WHITE;
+  BOARD[ROW_SIZE + 7] = WHITE;
+  BOARD[ROW_SIZE * 2 + 6] = WHITE;
+
+  //    b w
+  //  b   b w
+  //    b w
+  assert(tryPlace(ROW_SIZE + 5, WHITE));
+  assert(BOARD[ROW_SIZE + 6] == EMPTY);
+  //    b w
+  //  b w   w
+  //    b w
+
+  assert(!tryPlace(ROW_SIZE + 6, BLACK));
+  assert(tryPlace(50, BLACK)); // black can place somewhere else
+
+  //    b w
+  //  b w   w
+  //    b w
+  assert(tryPlace(ROW_SIZE + 6, BLACK)); // black can then place on reserved spot
+  //    b w
+  //  b   b w
+  //    b w
+
+  assert(!tryPlace(ROW_SIZE + 5, WHITE)); // white can not place on new reserved spot
+  assert(tryPlace(51, WHITE));            // white can place somewhere else
+  assert(tryPlace(ROW_SIZE + 5, WHITE));  // white can then place on new reserved spot
+
+  resetState();
+  BOARD[5] = BLACK;
+  BOARD[ROW_SIZE + 4] = BLACK;
+  BOARD[ROW_SIZE + 6] = BLACK;
+  BOARD[ROW_SIZE * 2 + 5] = BLACK;
+
+  BOARD[6] = WHITE;
+  BOARD[ROW_SIZE + 7] = WHITE;
+  BOARD[ROW_SIZE * 2 + 6] = WHITE;
+
+  //    b w
+  //  b   b w
+  //    b w
+  assert(tryPlace(ROW_SIZE + 5, WHITE));
+  assert(BOARD[ROW_SIZE + 6] == EMPTY);
+  //    b w
+  //  b w   w
+  //    b w
+
+  assert(!tryPlace(ROW_SIZE + 6, BLACK));
+  assert(tryPlace(ROW_SIZE + 6, WHITE)); // white can place on the reserved spot
+}
+
 void test_tryPlace()
 {
   if (DETAIL >= SOME_DETAIL)
     std::cout << "test_capture" << std::endl;
+
+  test_tryPlace_outOfBounds();
+  test_tryPlace_occupied();
+  test_tryPlace_cannotSuicide();
+  test_tryPlace_prioritizeCaptureOverSuicide();
+  test_tryPlace_cannotRepeatBoardState();
 
   if (DETAIL >= SOME_DETAIL)
     std::cout << "test_capture : all tests passed" << std::endl;
