@@ -1,11 +1,11 @@
 #include <cassert>
 #include <iostream>
 
-#include "test_settings.h"
+#include "../test_settings.h"
 #include "test_helpers.h"
-#include "../place.h"
-#include "../get.h"
-#include "../constants.h"
+#include "../../api/place.h"
+#include "../../api/get.h"
+#include "../../constants.h"
 
 #ifndef TEST_TRY_PLACE_H
 #define TEST_TRY_PLACE_H

@@ -3,15 +3,15 @@
 #include <cstring>
 
 #include "test_settings.h"
-#include "test_at.h"
-#include "test_left.h"
-#include "test_right.h"
-#include "test_above.h"
-#include "test_below.h"
-#include "test_getSurrounded.h"
-#include "test_wouldSurround.h"
-#include "test_wouldBecomeSurrounded.h"
-#include "test_place.h"
+#include "tests_api/test_at.h"
+#include "tests_api/test_left.h"
+#include "tests_api/test_right.h"
+#include "tests_api/test_above.h"
+#include "tests_api/test_below.h"
+#include "tests_api/test_getSurrounded.h"
+#include "tests_api/test_wouldSurround.h"
+#include "tests_api/test_wouldBecomeSurrounded.h"
+#include "tests_api/test_place.h"
 
 int main(int argc, char *argv[])
 {

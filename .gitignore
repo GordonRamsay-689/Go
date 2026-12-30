@@ -5,3 +5,4 @@ todo.md
 *.gch
 tests/test
 go
+bin/
