@@ -1,9 +1,12 @@
-files = ../get.o ../check.o test_left.o test_right.o test_above.o test_below.o test_at.o test_getSurrounded.o test_wouldSurround.o test_helpers.o test_wouldBecomeSurrounded.o
+files = ../get.o ../check.o ../place.o test_left.o test_place.o test_right.o test_above.o test_below.o test_at.o test_getSurrounded.o test_wouldSurround.o test_helpers.o test_wouldBecomeSurrounded.o
 test: $(files) 
 	g++ -g -O0 test.cpp $^ -o test
 
 test_left.o: test_left.cpp ../get.o
 	g++ -g -O0 -c test_left.cpp -o test_left.o
+
+test_place.o: test_place.cpp ../get.o ../place.o
+	g++ -g -O0 -c test_place.cpp -o test_place.o
 
 test_right.o: test_right.cpp ../get.o
 	g++ -g -O0 -c test_right.cpp -o test_right.o
@@ -34,6 +37,9 @@ test_helpers.o: test_helpers.cpp
 
 ../get.o: ../get.cpp
 	g++ -g -O0 -c ../get.cpp -o ../get.o
+
+../place.o: ../place.cpp
+	g++ -g -O0 -c ../place.cpp -o ../place.o
 
 clean: 
 	rm -f *.o ../*.o test
