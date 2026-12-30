@@ -321,7 +321,7 @@ void test_tryPlace_cannotRepeatBoardState()
 void test_tryPlace()
 {
   if (DETAIL >= SOME_DETAIL)
-    std::cout << "test_capture" << std::endl;
+    std::cout << "test_tryPlace" << std::endl;
 
   test_tryPlace_outOfBounds();
   test_tryPlace_occupied();
@@ -330,5 +330,5 @@ void test_tryPlace()
   test_tryPlace_cannotRepeatBoardState();
 
   if (DETAIL >= SOME_DETAIL)
-    std::cout << "test_capture : all tests passed" << std::endl;
+    std::cout << "test_tryPlace : all tests passed" << std::endl;
 }

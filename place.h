@@ -3,8 +3,8 @@
 #include "check.h"
 #include "constants.h"
 
-#ifndef DO_H
-#define DO_H
+#ifndef PLACE_H
+#define PLACE_H
 
 bool tryPlace(int i, BC self);
 void place(int i, BC self);
