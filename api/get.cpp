@@ -48,6 +48,14 @@ std::unordered_set<int> getSurrounded(int i)
   std::queue<int> q;
   q.push(i);
 
+  // ! Only relevant for self == EMPTY
+  bool metBlack = false;
+  bool metWhite = false;
+  bool touchLeftWall = false;
+  bool touchRightWall = false;
+  bool touchTopWall = false;
+  bool touchBottomWall = false;
+
   while (!q.empty())
   {
     int current = q.front();
@@ -59,10 +67,19 @@ std::unordered_set<int> getSurrounded(int i)
 
     BC current_content = at(current);
 
-    if (current_content == EMPTY)
+    if (current_content == BLACK)
+      metBlack = true;
+    else if (current_content == WHITE)
+      metWhite = true;
+
+    if (
+        ((self == WHITE || self == BLACK) && current_content == EMPTY) || // not surrounded
+        (self == EMPTY &&
+         ((touchTopWall && touchBottomWall && touchLeftWall && touchRightWall) || // touches all walls == empty is not surrounded, just empty space around a color
+          (metBlack && metWhite))))                                               // surrounded by both colors == not "surrounded", just empty space
     {
-      traversed.clear(); // clear traversed if not surrounded
-      return traversed;  // returns empty vector
+      traversed.clear();
+      return traversed; // returns empty vector
     }
 
     // add to cluser if of same type as self
@@ -74,12 +91,23 @@ std::unordered_set<int> getSurrounded(int i)
       // Only add adjacent tiles to queue if they are not OOB
       if (left(current) != OOB)
         q.push(current - 1);
+      else
+        touchLeftWall = true;
+
       if (right(current) != OOB)
         q.push(current + 1);
+      else
+        touchRightWall = true;
+
       if (above(current) != OOB)
         q.push(current - ROW_SIZE);
+      else
+        touchTopWall = true;
+
       if (below(current) != OOB)
         q.push(current + ROW_SIZE);
+      else
+        touchBottomWall = true;
     }
   }
 
