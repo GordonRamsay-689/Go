@@ -1,14 +1,5 @@
 #include "test_place.h"
 
-void resetState()
-{
-  resetBoard();
-  WHITE_CAPTURED = 0;
-  BLACK_CAPTURED = 0;
-  delete RESERVED;
-  RESERVED = nullptr;
-}
-
 void test_capture_updatesScore()
 {
   for (BC captured_color : {WHITE, BLACK})

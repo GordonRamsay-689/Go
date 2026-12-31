@@ -2,8 +2,15 @@
 
 void resetBoard()
 {
-  for (int i = 0; i < BOARD_SIZE; i++)
-  {
-    BOARD[i] = EMPTY;
-  }
+  std::fill(BOARD, BOARD + BOARD_SIZE, EMPTY);
+}
+
+void resetState()
+{
+  resetBoard();
+  EMPTY_COUNT = BOARD_SIZE;
+  WHITE_CAPTURED = 0;
+  BLACK_CAPTURED = 0;
+  delete RESERVED;
+  RESERVED = nullptr;
 }
