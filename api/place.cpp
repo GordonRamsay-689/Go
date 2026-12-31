@@ -25,6 +25,7 @@ void place(int i, BC self)
     throw std::logic_error("DEVELOPMENT ERROR: tried placing non-color");
 
   BOARD[i] = self; // place self
+  EMPTY_COUNT--;
 
   // special rule: if only one tile is captured, other cannot take it back
   // the very next round.
@@ -62,6 +63,7 @@ void capture(std::unordered_set<int> surrounded)
   // set all surrounded to empty
   for (int i : surrounded)
     BOARD[i] = EMPTY;
+  EMPTY_COUNT += surrounded.size();
 
   BC self = getOther(other);
 
